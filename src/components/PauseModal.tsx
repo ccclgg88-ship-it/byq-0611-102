@@ -1,5 +1,4 @@
 import { RotateCcw, Play, ArrowLeft } from 'lucide-react';
-import { useGameStore } from '@/store/gameStore';
 
 interface PauseModalProps {
   onContinue: () => void;
@@ -8,13 +7,6 @@ interface PauseModalProps {
 }
 
 export default function PauseModal({ onContinue, onRestart, onBack }: PauseModalProps) {
-  const togglePause = useGameStore((s) => s.togglePause);
-
-  const handleContinue = () => {
-    togglePause();
-    onContinue();
-  };
-
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
       <div
@@ -32,7 +24,7 @@ export default function PauseModal({ onContinue, onRestart, onBack }: PauseModal
         </h2>
 
         <button
-          onClick={handleContinue}
+          onClick={onContinue}
           className="flex items-center justify-center gap-2 rounded-xl bg-yellow-600/20 px-6 py-3 text-yellow-300 transition hover:bg-yellow-600/30"
         >
           <Play className="h-5 w-5" />

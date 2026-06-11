@@ -71,7 +71,7 @@ class BoardRenderer {
   }
 
   drawBoard(
-    cells: Cell[][],
+    cells: (Cell | null)[][],
     selectedCell: { row: number; col: number } | null,
     matchedPositions: Set<string>,
     matchProgress: number
@@ -154,34 +154,14 @@ class BoardRenderer {
   }
 }
 
-function useGameLoop() {
-  const phase = useGameStore((s) => s.phase);
-  const processMatches = useGameStore((s) => s.processMatches);
-  const applyGravity = useGameStore((s) => s.applyGravity);
-  const checkDeadBoard = useGameStore((s) => s.checkDeadBoard);
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-
-    if (phase === 'matching') {
-      timer = setTimeout(() => processMatches(), MATCH_DELAY);
-    } else if (phase === 'falling') {
-      timer = setTimeout(() => applyGravity(), FALL_DELAY);
-    } else if (phase === 'checking') {
-      timer = setTimeout(() => checkDeadBoard(), CHECK_DELAY);
-    }
-
-    return () => clearTimeout(timer);
-  }, [phase, processMatches, applyGravity, checkDeadBoard]);
-}
-
 export default function Board() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<BoardRenderer | null>(null);
   const rafRef = useRef(0);
   const animStartRef = useRef(0);
-  const prevPhaseRef = useRef('');
+  const pauseStartRef = useRef(0);
+  const pausedDurationRef = useRef(0);
   const popupIdRef = useRef(0);
 
   const [canvasSize, setCanvasSize] = useState(0);
@@ -190,28 +170,62 @@ export default function Board() {
   const cells = useGameStore((s) => s.cells);
   const phase = useGameStore((s) => s.phase);
   const selectedCell = useGameStore((s) => s.selectedCell);
-  const selectCell = useGameStore((s) => s.selectCell);
   const currentMatches = useGameStore((s) => s.currentMatches);
   const comboCount = useGameStore((s) => s.comboCount);
   const isPaused = useGameStore((s) => s.isPaused);
   const soundEnabled = useAppStore((s) => s.soundEnabled);
+
+  const processMatches = useGameStore((s) => s.processMatches);
+  const applyGravity = useGameStore((s) => s.applyGravity);
+  const checkDeadBoard = useGameStore((s) => s.checkDeadBoard);
+  const selectCell = useGameStore((s) => s.selectCell);
+
+  const processMatchesRef = useRef(processMatches);
+  const applyGravityRef = useRef(applyGravity);
+  const checkDeadBoardRef = useRef(checkDeadBoard);
+  const isPausedRef = useRef(isPaused);
+  const phaseRef = useRef(phase);
+
+  useEffect(() => {
+    processMatchesRef.current = processMatches;
+    applyGravityRef.current = applyGravity;
+    checkDeadBoardRef.current = checkDeadBoard;
+    isPausedRef.current = isPaused;
+    phaseRef.current = phase;
+  }, [processMatches, applyGravity, checkDeadBoard, isPaused, phase]);
 
   useEffect(() => {
     setAudioEnabled(soundEnabled);
   }, [soundEnabled]);
 
   useEffect(() => {
-    if (!containerRef.current) return;
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const size = Math.floor(
-          Math.min(entry.contentRect.width, entry.contentRect.height)
-        );
-        setCanvasSize(size);
+    if (isPaused) {
+      pauseStartRef.current = Date.now();
+    } else {
+      if (pauseStartRef.current > 0) {
+        pausedDurationRef.current += Date.now() - pauseStartRef.current;
+        pauseStartRef.current = 0;
       }
-    });
+    }
+  }, [isPaused]);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const updateSize = () => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const availableHeight = window.innerHeight - 160;
+      const size = Math.floor(Math.min(rect.width, rect.height, availableHeight));
+      setCanvasSize(size > 0 ? size : 0);
+    };
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
     observer.observe(containerRef.current);
-    return () => observer.disconnect();
+    window.addEventListener('resize', updateSize);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateSize);
+    };
   }, []);
 
   useEffect(() => {
@@ -235,12 +249,13 @@ export default function Board() {
   useEffect(() => {
     if (phase === 'matching') {
       animStartRef.current = Date.now();
+      pauseStartRef.current = 0;
+      pausedDurationRef.current = 0;
     }
-    prevPhaseRef.current = phase;
   }, [phase]);
 
   useEffect(() => {
-    if (prevPhaseRef.current === 'selected' && phase === 'matching') {
+    if (phase === 'matching') {
       playSwapSound();
     }
   }, [phase]);
@@ -282,11 +297,6 @@ export default function Board() {
 
   useEffect(() => {
     if (popups.length === 0) return;
-    const now = Date.now();
-    const alive = popups.filter((p) => now - p.createdAt < POPUP_LIFETIME);
-    if (alive.length !== popups.length) {
-      setPopups(alive);
-    }
     const timer = setTimeout(() => {
       setPopups((prev) =>
         prev.filter((p) => Date.now() - p.createdAt < POPUP_LIFETIME)
@@ -301,6 +311,10 @@ export default function Board() {
     const render = () => {
       const renderer = rendererRef.current;
       if (!renderer) return;
+      if (isPausedRef.current) {
+        rafRef.current = requestAnimationFrame(render);
+        return;
+      }
 
       const matchedPositions = new Set<string>();
       if (phase === 'matching') {
@@ -311,7 +325,7 @@ export default function Board() {
         }
       }
 
-      const elapsed = Date.now() - animStartRef.current;
+      const elapsed = Date.now() - animStartRef.current - pausedDurationRef.current;
       const matchProgress =
         phase === 'matching' ? Math.min(elapsed / MATCH_DELAY, 1) : 0;
 
@@ -326,9 +340,25 @@ export default function Board() {
 
     render();
     return () => cancelAnimationFrame(rafRef.current);
-  }, [cells, selectedCell, phase, currentMatches, canvasSize]);
+  }, [cells, selectedCell, phase, currentMatches, canvasSize, isPaused]);
 
-  useGameLoop();
+  useEffect(() => {
+    const currentPhase = phaseRef.current;
+    if (isPausedRef.current) return;
+    if (currentPhase !== 'matching' && currentPhase !== 'falling' && currentPhase !== 'checking') return;
+
+    let timer: ReturnType<typeof setTimeout>;
+
+    if (currentPhase === 'matching') {
+      timer = setTimeout(() => processMatchesRef.current(), MATCH_DELAY);
+    } else if (currentPhase === 'falling') {
+      timer = setTimeout(() => applyGravityRef.current(), FALL_DELAY);
+    } else if (currentPhase === 'checking') {
+      timer = setTimeout(() => checkDeadBoardRef.current(), CHECK_DELAY);
+    }
+
+    return () => clearTimeout(timer);
+  }, [phase, isPaused]);
 
   const getCellFromEvent = useCallback(
     (clientX: number, clientY: number) => {
@@ -347,37 +377,42 @@ export default function Board() {
 
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (isPaused) return;
+      if (isPausedRef.current) return;
+      const p = phaseRef.current;
+      if (p === 'matching' || p === 'falling' || p === 'checking' ||
+          p === 'gameover' || p === 'cleared' || p === 'swapping') return;
       const pos = getCellFromEvent(e.clientX, e.clientY);
       if (pos) selectCell(pos.row, pos.col);
     },
-    [selectCell, isPaused, getCellFromEvent]
+    [selectCell, getCellFromEvent]
   );
 
   const handleTouch = useCallback(
     (e: React.TouchEvent<HTMLCanvasElement>) => {
-      if (isPaused) return;
+      if (isPausedRef.current) return;
+      const p = phaseRef.current;
+      if (p === 'matching' || p === 'falling' || p === 'checking' ||
+          p === 'gameover' || p === 'cleared' || p === 'swapping') return;
       e.preventDefault();
       const touch = e.touches[0];
       const pos = getCellFromEvent(touch.clientX, touch.clientY);
       if (pos) selectCell(pos.row, pos.col);
     },
-    [selectCell, isPaused, getCellFromEvent]
+    [selectCell, getCellFromEvent]
   );
 
   return (
     <div
       ref={containerRef}
-      className="relative flex h-full w-full items-center justify-center overflow-hidden"
+      className="relative flex items-center justify-center"
+      style={{ width: '100%', aspectRatio: '1 / 1' }}
     >
       <canvas
         ref={canvasRef}
         onClick={handleClick}
         onTouchStart={handleTouch}
-        className="rounded-xl shadow-2xl"
+        className="rounded-xl"
         style={{
-          maxWidth: '100%',
-          maxHeight: '100%',
           boxShadow: '0 0 40px rgba(212,168,67,0.15)',
         }}
       />

@@ -131,18 +131,22 @@ export function applyGravity(cells: (Cell | null)[][]): boolean {
   return moved;
 }
 
-export function cloneCells(cells: Cell[][]): Cell[][] {
-  const cloned: Cell[][] = [];
+export function cloneCells(cells: (Cell | null)[][]): (Cell | null)[][] {
+  const cloned: (Cell | null)[][] = [];
   for (let r = 0; r < cells.length; r++) {
     cloned[r] = [];
     for (let c = 0; c < cells[r].length; c++) {
       const cell = cells[r][c];
-      cloned[r][c] = {
-        yun: cell.yun,
-        isPrajna: cell.isPrajna,
-        row: cell.row,
-        col: cell.col,
-      };
+      if (cell) {
+        cloned[r][c] = {
+          yun: cell.yun,
+          isPrajna: cell.isPrajna,
+          row: cell.row,
+          col: cell.col,
+        };
+      } else {
+        cloned[r][c] = null;
+      }
     }
   }
   return cloned;

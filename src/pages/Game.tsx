@@ -45,6 +45,7 @@ export default function Game() {
     resetGame();
     initGame(level);
     setGameStarted(false);
+    setPrevPhase('idle');
     const isFirstPlay = getFirstPlay();
     if (narrationEnabled || (levelNum === 1 && isFirstPlay)) {
       setShowNarration(true);
@@ -98,14 +99,17 @@ export default function Game() {
     if (!level) return;
     resetGame();
     initGame(level);
-    togglePause();
-  }, [level, resetGame, initGame, togglePause]);
+    setGameStarted(true);
+  }, [level, resetGame, initGame]);
 
   const handleBack = useCallback(() => {
-    togglePause();
     resetGame();
     navigate('/');
-  }, [togglePause, resetGame, navigate]);
+  }, [resetGame, navigate]);
+
+  const handleContinue = useCallback(() => {
+    togglePause();
+  }, [togglePause]);
 
   if (!level) {
     return (
@@ -117,19 +121,30 @@ export default function Game() {
 
   return (
     <div
-      className="relative flex min-h-screen items-center justify-center overflow-hidden"
+      className="relative flex min-h-screen flex-col items-center overflow-hidden"
       style={{ background: '#0d0d2b' }}
     >
-      <div className="relative flex aspect-square w-full max-w-lg flex-col">
-        <Hud />
-        <div className="flex-1">
-          <Board />
+      <div className="relative z-10 flex w-full max-w-2xl flex-col">
+        <div className="pointer-events-auto z-20">
+          <Hud
+            onUndo={useGameStore.getState().undo}
+            onPause={togglePause}
+          />
+        </div>
+
+        <div
+          className="pointer-events-auto flex items-center justify-center"
+          style={{ padding: '8px 8px 16px 8px' }}
+        >
+          <div className="w-full max-w-lg">
+            <Board />
+          </div>
         </div>
       </div>
 
       {isPaused && (
         <PauseModal
-          onContinue={() => {}}
+          onContinue={handleContinue}
           onRestart={handleRestart}
           onBack={handleBack}
         />

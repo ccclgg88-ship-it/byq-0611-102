@@ -168,7 +168,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       } else if (movesLeft <= 0) {
         set({ phase: 'gameover' });
       } else {
-        set({ phase: 'idle' });
+        set({ phase: 'idle', currentMatches: [] });
       }
       return;
     }
@@ -233,12 +233,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (shuffleCount < MAX_SHUFFLE) {
         const newCells = cloneCells(cells);
         shuffleBoard(newCells);
-        set({ cells: newCells, shuffleCount: shuffleCount + 1, phase: 'idle' });
+        set({ cells: newCells, shuffleCount: shuffleCount + 1, phase: 'idle', currentMatches: [] });
       } else {
         set({ phase: 'gameover' });
       }
     } else {
-      set({ phase: 'idle' });
+      set({ phase: 'idle', currentMatches: [] });
     }
   },
 
