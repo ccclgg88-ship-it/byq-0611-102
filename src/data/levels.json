@@ -1,0 +1,22 @@
+[
+  { "id": 1, "targetScore": 500, "maxMoves": 25, "stars": [500, 750, 1000] },
+  { "id": 2, "targetScore": 700, "maxMoves": 25, "stars": [700, 1050, 1400] },
+  { "id": 3, "targetScore": 900, "maxMoves": 24, "stars": [900, 1350, 1800] },
+  { "id": 4, "targetScore": 1100, "maxMoves": 23, "stars": [1100, 1650, 2200] },
+  { "id": 5, "targetScore": 1500, "maxMoves": 20, "stars": [1500, 2250, 3000] },
+  { "id": 6, "targetScore": 1500, "maxMoves": 20, "targetYun": { "yun": "form", "count": 15 }, "stars": [1500, 2250, 3000] },
+  { "id": 7, "targetScore": 1800, "maxMoves": 19, "targetYun": { "yun": "feeling", "count": 15 }, "stars": [1800, 2700, 3600] },
+  { "id": 8, "targetScore": 2100, "maxMoves": 18, "stars": [2100, 3150, 4200] },
+  { "id": 9, "targetScore": 2500, "maxMoves": 17, "targetYun": { "yun": "perception", "count": 18 }, "stars": [2500, 3750, 5000] },
+  { "id": 10, "targetScore": 3000, "maxMoves": 16, "stars": [3000, 4500, 6000] },
+  { "id": 11, "targetScore": 3000, "maxMoves": 16, "targetYun": { "yun": "volition", "count": 20 }, "stars": [3000, 4500, 6000] },
+  { "id": 12, "targetScore": 3500, "maxMoves": 15, "targetYun": { "yun": "consciousness", "count": 20 }, "stars": [3500, 5250, 7000] },
+  { "id": 13, "targetScore": 3800, "maxMoves": 14, "targetYun": { "yun": "form", "count": 22 }, "stars": [3800, 5700, 7600] },
+  { "id": 14, "targetScore": 4200, "maxMoves": 13, "targetYun": { "yun": "feeling", "count": 22 }, "stars": [4200, 6300, 8400] },
+  { "id": 15, "targetScore": 5000, "maxMoves": 12, "targetYun": { "yun": "perception", "count": 25 }, "stars": [5000, 7500, 10000] },
+  { "id": 16, "targetScore": 5000, "maxMoves": 12, "targetYun": { "yun": "volition", "count": 25 }, "stars": [5000, 7500, 10000] },
+  { "id": 17, "targetScore": 5800, "maxMoves": 11, "targetYun": { "yun": "consciousness", "count": 28 }, "stars": [5800, 8700, 11600] },
+  { "id": 18, "targetScore": 6500, "maxMoves": 11, "targetYun": { "yun": "form", "count": 30 }, "stars": [6500, 9750, 13000] },
+  { "id": 19, "targetScore": 7200, "maxMoves": 10, "targetYun": { "yun": "volition", "count": 30 }, "stars": [7200, 10800, 14400] },
+  { "id": 20, "targetScore": 8000, "maxMoves": 10, "targetYun": { "yun": "consciousness", "count": 35 }, "stars": [8000, 12000, 16000] }
+]

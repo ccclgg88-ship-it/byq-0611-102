@@ -1,0 +1,362 @@
+[
+  {
+    "levelId": 1,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "色不异空，空不异色。交换相邻蕴方块，三连即可消除。",
+    "duration": 5000,
+    "skippable": false
+  },
+  {
+    "levelId": 1,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "善哉！你已初识色蕴之幻。",
+    "duration": 3500,
+    "skippable": true
+  },
+  {
+    "levelId": 1,
+    "trigger": "fail",
+    "speaker": "佛陀",
+    "text": "莫急，色蕴虽显，观照自明。再试一次。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 2,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "色蕴初现，万象皆幻。善察其形，方得自在。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 2,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "色相本空，执即成碍。",
+    "duration": 3000,
+    "skippable": true
+  },
+  {
+    "levelId": 3,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "四大假合，色无自性。连消愈多，悟愈深。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 3,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "色蕴渐消，幻相始灭。",
+    "duration": 3000,
+    "skippable": true
+  },
+  {
+    "levelId": 4,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "受蕴将现，先观色空。色空不二，方可前行。",
+    "duration": 4500,
+    "skippable": true
+  },
+  {
+    "levelId": 4,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "色蕴将尽，受蕴可期。",
+    "duration": 3000,
+    "skippable": true
+  },
+  {
+    "levelId": 5,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "受蕴如水中月，触之即碎。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 5,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "苦乐皆受，受亦是空。",
+    "duration": 3500,
+    "skippable": true
+  },
+  {
+    "levelId": 5,
+    "trigger": "fail",
+    "speaker": "佛陀",
+    "text": "苦受乐受，皆为虚妄。放下执念，方见真性。",
+    "duration": 4500,
+    "skippable": true
+  },
+  {
+    "levelId": 6,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "色蕴再现，然此次需专注消除。定向观照，力更精进。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 6,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "专注一蕴，其余自化。善巧方便，不外如是。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 7,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "受蕴深细，苦乐交织。唯除受蕴，方见平等。",
+    "duration": 4500,
+    "skippable": true
+  },
+  {
+    "levelId": 7,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "受蕴既除，苦乐齐泯。此即舍受，平等之心。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 8,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "五蕴交织，愈趋繁复。心若澄明，步步可解。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 8,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "繁而不乱，是为定力。",
+    "duration": 3000,
+    "skippable": true
+  },
+  {
+    "levelId": 9,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "想蕴取相，分别心生。消除想蕴，还归无别。",
+    "duration": 4500,
+    "skippable": true
+  },
+  {
+    "levelId": 9,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "想蕴消融，分别心息。",
+    "duration": 3000,
+    "skippable": true
+  },
+  {
+    "levelId": 10,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "想蕴分别，万法心生。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 10,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "分别心灭，想蕴自消。",
+    "duration": 3500,
+    "skippable": true
+  },
+  {
+    "levelId": 10,
+    "trigger": "fail",
+    "speaker": "佛陀",
+    "text": "分别执着，乃想蕴之根。勿随相转，观照自心。",
+    "duration": 4500,
+    "skippable": true
+  },
+  {
+    "levelId": 11,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "行蕴迁流，已入深境。专除行蕴，勿为余蕴所扰。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 11,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "行蕴初破，造作渐息。",
+    "duration": 3000,
+    "skippable": true
+  },
+  {
+    "levelId": 12,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "识蕴为根，了别万法。此蕴最深，需以大智破之。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 12,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "识蕴初动，觉照已生。",
+    "duration": 3000,
+    "skippable": true
+  },
+  {
+    "levelId": 13,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "色蕴复现，然已非初时之色。破之更难，悟之更深。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 13,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "再破色蕴，已近空性。",
+    "duration": 3500,
+    "skippable": true
+  },
+  {
+    "levelId": 14,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "受蕴再临，苦乐更深。唯有正受，方破此关。",
+    "duration": 4500,
+    "skippable": true
+  },
+  {
+    "levelId": 14,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "二破受蕴，舍受现前。",
+    "duration": 3500,
+    "skippable": true
+  },
+  {
+    "levelId": 15,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "行蕴迁流，刹那不住。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 15,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "诸行无常，是生灭法。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 15,
+    "trigger": "fail",
+    "speaker": "佛陀",
+    "text": "行蕴刹那生灭，执着即是苦。观无常，破行蕴。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 16,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "行蕴再临，此为最微细之造作。勇猛精进，方可突破。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 16,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "行蕴尽灭，造作永息。此为大安。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 17,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "识蕴如海，深不可测。了别一切，亦为一切所缚。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 17,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "识海渐澄，了别转智。",
+    "duration": 3500,
+    "skippable": true
+  },
+  {
+    "levelId": 18,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "色蕴三现，此为最后之色。破尽色蕴，可见实相。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 18,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "色蕴尽破，实相现前。凡所有相，皆是虚妄。",
+    "duration": 4500,
+    "skippable": true
+  },
+  {
+    "levelId": 19,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "行蕴最后之试。此蕴灭尽，即近涅槃。",
+    "duration": 5000,
+    "skippable": true
+  },
+  {
+    "levelId": 19,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "行蕴永灭，生死已断。前路唯识。",
+    "duration": 4000,
+    "skippable": true
+  },
+  {
+    "levelId": 20,
+    "trigger": "start",
+    "speaker": "佛陀",
+    "text": "识蕴为根，万法唯识。般若之火，可破无明。",
+    "duration": 5500,
+    "skippable": true
+  },
+  {
+    "levelId": 20,
+    "trigger": "clear",
+    "speaker": "佛陀",
+    "text": "五蕴皆空，度一切苦厄。功德圆满。",
+    "duration": 6000,
+    "skippable": true
+  },
+  {
+    "levelId": 20,
+    "trigger": "fail",
+    "speaker": "佛陀",
+    "text": "识蕴最难破，无明最深层。莫忘初心，般若自生。",
+    "duration": 5000,
+    "skippable": true
+  }
+]
